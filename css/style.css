@@ -1,0 +1,64 @@
+/* ==========================================================
+   TYPOGRAFI - ret her, og det slår igennem på hele siden
+   ========================================================== */
+:root {
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;  /* skrifttype */
+  --size: 1rem;              /* grundstørrelse */
+  --weight: 400;             /* tykkelse */
+  --tracking: 0;             /* bogstavafstand, fx 0.02em */
+  --leading: 1.7;            /* linjeafstand */
+  --ink: #000;               /* tekstfarve */
+  --paper: #fff;             /* baggrund */
+  --faint: #bdbdbd;          /* svag tekst */
+  --margin: 6vw;             /* kant til venstre/højre */
+}
+/* Egen font: tilføj en @font-face her og skriv navnet i --font */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--paper); }
+body {
+  min-height: 100vh;
+  padding: 7vh var(--margin);
+  font-family: var(--font); font-size: var(--size); font-weight: var(--weight);
+  letter-spacing: var(--tracking); line-height: var(--leading);
+  color: var(--ink); background: var(--paper);
+  display: flex; flex-direction: column;
+}
+a { color: var(--ink); text-decoration: none; }   /* ingen hover-effekter */
+
+/* ---------------- FORSIDE ---------------- */
+.front h1 { font-size: var(--size); font-weight: var(--weight); margin-bottom: 4rem; }
+.steps { list-style: none; }
+/* Streg gennem linket når musen er over det (gælder forside, "tilbage" og næste step) */
+.steps a:hover, .next:hover, .back:hover { text-decoration: line-through; text-decoration-thickness: 1px; }
+.credit {
+  margin-top: auto; padding-top: 6rem;
+  font-size: 0.5rem; line-height: 1.4; color: var(--faint);
+}
+
+/* ---------------- UNDERSIDER ---------------- */
+.back { align-self: flex-start; margin-bottom: 6rem; }
+.page main { max-width: 38rem; }
+.label { margin-bottom: 2.5rem; }
+/* Næste step: nederst til venstre */
+.next { margin-top: -1.5rem; align-self: flex-start; }
+.plate:empty { margin-top: 0; }
+.page p + p { margin-top: 1.4em; }
+.human { margin-bottom: 3rem; }
+.ai p { color: var(--ink); }
+
+/* ai stemme bliver mørkere som overtagelse */
+.page[data-level="2"] .human { color: #222; }
+.page[data-level="3"] .human { color: #555; }
+.page[data-level="4"] .human { color: #888; }
+.page[data-level="5"] .human { color: #aaa; }
+.page[data-level="1"] .ai p { color: #777; }
+.page[data-level="2"] .ai p { color: #444; }
+
+/* ---------------- BILLEDER (Photoshop) ----------------
+   .plate er et frit område under teksten. Senere kan billeder
+   placeres absolut her med top/left/width. */
+.plate { position: relative; margin-top: 4rem; }
+.plate img { display: block; max-width: 100%; height: auto; }
+
+@media (max-width: 600px) { :root { --margin: 7vw; } }
